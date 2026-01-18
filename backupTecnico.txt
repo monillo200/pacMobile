@@ -1,0 +1,99 @@
+===========================================================
+RESUMEN DE IMPLEMENTACIÓN: SISTEMA DE TOKENS Y NAVEGACIÓN
+PROYECTO: PORTAL PACIENTES MOBILE (ICRR)
+FECHA: 2026-01-11
+===========================================================
+
+1. BACKEND (PHP):
+-----------------
+- Script: apiLoginToken.php
+- Función: Valida credenciales contra la base de datos y, si son correctas, genera un token JWT (JSON Web Token) usando una SECRET_KEY.
+- Respuesta: Devuelve un JSON con { status: "success", token: "...", user: { ... } }.
+- Seguridad: El token tiene una validez de 1 hora (3600 segundos).
+
+2. ESTADO GLOBAL (AuthContext.js):
+----------------------------------
+- Implementación: React Context API.
+- Manejo de Memoria: 
+    * El 'user' (DNI, nombre) se guarda en AsyncStorage (persistencia en disco) para recordar al usuario al abrir la app.
+    * El 'token' se guarda ÚNICAMENTE en un useState (memoria RAM). 
+- Seguridad: Al no persistir el token en disco, si el usuario mata la app o la cierra, el token se pierde y debe loguearse de nuevo obligatoriamente.
+- Funciones: 
+    * login(userData, userToken): Recibe ambos y los sube al estado.
+    * logout(): Limpia todo y redirige al inicio.
+
+3. LOGIN (LoginScreen.js):
+--------------------------
+- Acción: Se actualizó el handleLogin para apuntar a apiLoginToken.php.
+- Flujo: Al recibir una respuesta exitosa, dispara la función authLogin(json.user, json.token) enviando la "llave" al cerebro de la App.
+- Navegación: Una vez autenticado, usa navigation.replace('Home') para que el usuario no pueda volver atrás al login.
+
+4. NAVEGACIÓN (AppNavigator.js):
+--------------------------------
+- Lógica: Navegación Condicional basada en 'isAuthenticated'.
+- Estructura:
+    * Si NO está autenticado: Solo existe la ruta "Login".
+    * Si ESTÁ autenticado: Se habilitan "Home", "Patient", "Profile".
+- Resultado: Si el token expira o desaparece del estado, React Navigation desmonta las pantallas internas y muestra el Login de forma atómica.
+
+5. COMPONENTE GLOBAL (FooterInfo.js):
+-------------------------------------
+- Ubicación: src/components/FooterInfo.js
+- Función: Muestra en la parte inferior de las pantallas:
+    * Nombre del Paciente logueado.
+    * DNI del usuario.
+    * Hora actual (reloj con setInterval actualizado cada segundo).
+- Ventaja: Se centralizó la lógica en un componente reutilizable para evitar duplicar código en cada pantalla (Principio DRY).
+
+6. PANTALLA PRINCIPAL (HomeScreen.js):
+--------------------------------------
+- Integración: Se configuró con una estructura de View (flex: 1), ScrollView para el contenido y el componente <FooterInfo /> al final para quedar fijo en la base.
+
+===========================================================
+NOTAS DE SEGURIDAD:
+- El token es volátil.
+- El DNI es persistente para UX.
+- La validación del token en futuras APIs se hará mediante el header 'Authorization: Bearer <token>'.
+===========================================================
+
+
+RESUMEN ACTUALIZADO DE IMPLEMENTACIÓN
+PROYECTO: PORTAL PACIENTES MOBILE (ICRR) ESTADO: OPERATIVO (Login + Home + Mis Turnos) FECHA ACTUALIZACIÓN: 2026-01-12
+
+1. CAPTURA Y PERSISTENCIA DE DATOS (Login/Auth)
+
+Dato Crítico: Se incorporó el campo idemp (ID de empleado/paciente) en el flujo de autenticación.
+
+AuthContext.js: Ahora el objeto user guardado en memoria y en disco incluye: { id, nombre, apellido, dni, idemp }.
+
+Sincronización: Se requiere Re-Logueo para limpiar basura de sesiones viejas que no tenían el idemp.
+
+2. INTERFAZ HOME (HomeScreen.js)
+
+Visualización: Se corrigió el Footer para mostrar el ID del paciente junto al DNI para validación administrativa.
+
+Layout: Estructura limpia con acceso directo a Turnos y Estudios.
+
+3. MÓDULO DE TURNOS (MisTurnos.js)
+
+Consumo de API: Se conecta a apiTurnosToken.php usando el id_paciente: user.idemp y el Token Bearer.
+
+UI/UX Renovada: * Tarjetas con Jerarquía Visual: Nombre del estudio en negrita y mayúsculas, fecha resaltada en etiqueta azul.
+
+Botones Proporcionales: Se eliminaron los botones gigantes. Ahora son compactos, alineados a la derecha, con iconos y fondos suaves (Azul para Indicaciones, Rojo para Cancelar).
+
+Seguridad: Confirmación por Alert antes de cancelar para evitar clics accidentales.
+
+Modal de Indicaciones: Diseño con scroll y tipografía legible para instrucciones médicas.
+
+4. DISEÑO Y ESTILOS (Global)
+
+Paleta: Gama de azules #3b82f6 y #1e40af, con fondos claros #F8FAFC.
+
+Componentes: Uso de FontAwesome5 para guiar la lectura sin saturar de texto.
+
+=========================================================== NOTAS TÉCNICAS PARA EL SIGUIENTE PASO:
+
+El ID del paciente para cualquier consulta futura es user.idemp.
+
+La estructura de botones compactos en el footer de la card es el estándar de diseño aprobado. ===========================================================

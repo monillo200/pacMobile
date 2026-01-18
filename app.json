@@ -1,0 +1,37 @@
+{
+  "expo": {
+    "name": "pac_mobile_expo",
+    "slug": "pac_mobile_expo",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "icon": "./assets/icon.png",
+    "userInterfaceStyle": "light",
+    "newArchEnabled": true,
+    "splash": {
+      "image": "./assets/splash-icon.png",
+      "resizeMode": "contain",
+      "backgroundColor": "#ffffff"
+    },
+    "ios": {
+      "supportsTablet": true
+    },
+    "android": {
+      "adaptiveIcon": {
+        "foregroundImage": "./assets/adaptive-icon.png",
+        "backgroundColor": "#ffffff"
+      },
+      "edgeToEdgeEnabled": true,
+      "package": "com.monillo2811.pac_mobile_expo"
+    },
+    "web": {
+      "favicon": "./assets/favicon.png"
+    },
+    "scheme": "pac-mobile-expo",
+    "extra": {
+      "eas": {
+        "projectId": "d90cb324-3ea4-454d-a7e2-54b9d232057e"
+      }
+    },
+    "owner": "monillo2811"
+  }
+}

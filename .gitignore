@@ -1,0 +1,23 @@
+# Dependencias
+node_modules/
+
+# Expo y Builds
+.expo/
+dist/
+web-build/
+
+# Binarios de Android (Clave para evitar errores de Gradle locales)
+android/build/
+android/app/build/
+*.apk
+*.aab
+
+# Seguridad (No subir las llaves de firma del ICRR)
+*.jks
+*.p8
+*.p12
+*.key
+
+# Logs
+npm-debug.log*
+yarn-error.log*
