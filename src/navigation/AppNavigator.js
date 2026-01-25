@@ -26,11 +26,12 @@ export default function AppNavigator() {
       <Stack.Navigator
         screenOptions={{
           headerStyle: {
-            backgroundColor: '#0a28fa', // Ajustado al azul de tu gradiente de Login
+            backgroundColor: '#0047BB', // Pantone 2728C
           },
           headerTintColor: '#fff',
           headerTitleStyle: {
             fontWeight: 'bold',
+            fontFamily: 'Neometric-Bold',
           },
         }}
       >
@@ -51,17 +52,17 @@ export default function AppNavigator() {
                 title: user ? `${user.nombre} ${user.apellido}` : 'Inicio',
                 headerRight: () => (
                   <View style={{ flexDirection: 'row', alignItems: 'center' }}>
-                    <TouchableOpacity 
-                      onPress={() => navigation.navigate('Profile')} 
+                    <TouchableOpacity
+                      onPress={() => navigation.navigate('Profile')}
                       style={{ marginRight: 15 }}
                     >
-                      <Text style={{ color: '#fff', fontSize: 14 }}>Perfil</Text>
+                      <Text style={{ color: '#fff', fontSize: 14, fontFamily: 'Neometric-Regular' }}>Perfil</Text>
                     </TouchableOpacity>
-                    <TouchableOpacity 
-                      onPress={() => logout()} 
+                    <TouchableOpacity
+                      onPress={() => logout()}
                       style={{ backgroundColor: 'rgba(255,255,255,0.2)', padding: 5, borderRadius: 5 }}
                     >
-                      <Text style={{ color: '#fff', fontSize: 14, fontWeight: 'bold' }}>Salir</Text>
+                      <Text style={{ color: '#fff', fontSize: 14, fontWeight: 'bold', fontFamily: 'Neometric-Bold' }}>Salir</Text>
                     </TouchableOpacity>
                   </View>
                 ),

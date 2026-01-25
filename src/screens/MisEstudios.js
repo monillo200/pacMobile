@@ -1,19 +1,19 @@
 import React, { useState, useEffect } from 'react';
-import { 
-  View, 
-  Text, 
-  FlatList, 
-  ActivityIndicator, 
-  StyleSheet, 
-  TouchableOpacity, 
-  Alert, 
-  Linking 
+import {
+  View,
+  Text,
+  FlatList,
+  ActivityIndicator,
+  StyleSheet,
+  TouchableOpacity,
+  Alert,
+  Linking
 } from 'react-native';
 import { FontAwesome5 } from '@expo/vector-icons';
-import { useAuth } from '../context/AuthContext'; 
+import { useAuth } from '../context/AuthContext';
 
 export default function MisEstudios() {
-  const { user, token } = useAuth(); 
+  const { user, token } = useAuth();
   const [loading, setLoading] = useState(true);
   const [estudios, setEstudios] = useState([]);
 
@@ -36,14 +36,14 @@ export default function MisEstudios() {
     try {
       const response = await fetch(API_URL, {
         method: 'POST',
-        headers: { 
+        headers: {
           'Authorization': `Bearer ${token}`,
           'Content-Type': 'application/json',
           'Accept': 'application/json'
         },
-        body: JSON.stringify({ 
-          bandera: 'BUSCAR', 
-          id_paciente: user.idemp 
+        body: JSON.stringify({
+          bandera: 'BUSCAR',
+          id_paciente: user.idemp
         })
       });
 
@@ -54,7 +54,7 @@ export default function MisEstudios() {
       const data = await response.json();
       // Validamos que sea un array para la FlatList
       setEstudios(Array.isArray(data) ? data : []);
-      
+
     } catch (error) {
       console.error("Error estudios APK:", error);
       Alert.alert("Error", "No se pudieron cargar tus estudios en este momento.");
@@ -68,18 +68,18 @@ export default function MisEstudios() {
     try {
       const response = await fetch(API_URL, {
         method: 'POST',
-        headers: { 
+        headers: {
           'Authorization': `Bearer ${token}`,
-          'Content-Type': 'application/json' 
+          'Content-Type': 'application/json'
         },
-        body: JSON.stringify({ 
-          bandera: tipo, 
-          trjId: item.id 
+        body: JSON.stringify({
+          bandera: tipo,
+          trjId: item.id
         })
       });
 
       if (!response.ok) throw new Error("Error en la solicitud");
-      
+
       const res = await response.json();
 
       if (res.status === 'success' || res.url) {
@@ -114,37 +114,37 @@ export default function MisEstudios() {
         <Text style={styles.doctor}>
           <FontAwesome5 name="user-md" size={10} /> {item.medico}
         </Text>
-        
+
         <View style={styles.actions}>
-          <TouchableOpacity 
-            style={[styles.btn, item.hasImages ? styles.btnActive : styles.btnInactive]} 
+          <TouchableOpacity
+            style={[styles.btn, item.hasImages ? styles.btnActive : styles.btnInactive]}
             onPress={() => handleAction(item, 'VISUALIZAR')}
             disabled={!item.hasImages}
           >
-            <FontAwesome5 name="eye" size={16} color={item.hasImages ? "#2563eb" : "#94a3b8"} />
+            <FontAwesome5 name="eye" size={16} color={item.hasImages ? "#0047BB" : "#94a3b8"} />
           </TouchableOpacity>
 
-          <TouchableOpacity 
-            style={[styles.btn, item.hasReport ? styles.btnActive : styles.btnInactive]} 
+          <TouchableOpacity
+            style={[styles.btn, item.hasReport ? styles.btnActive : styles.btnInactive]}
             onPress={() => handleAction(item, 'INFORME')}
             disabled={!item.hasReport}
           >
-            <FontAwesome5 name="file-pdf" size={16} color={item.hasReport ? "#2563eb" : "#94a3b8"} />
+            <FontAwesome5 name="file-pdf" size={16} color={item.hasReport ? "#0047BB" : "#94a3b8"} />
           </TouchableOpacity>
 
-          <TouchableOpacity 
-            style={[styles.btn, item.hasImages ? styles.btnActive : styles.btnInactive]} 
+          <TouchableOpacity
+            style={[styles.btn, item.hasImages ? styles.btnActive : styles.btnInactive]}
             onPress={() => handleAction(item, 'COMPARTIR')}
             disabled={!item.hasImages}
           >
-            <FontAwesome5 name="share-alt" size={16} color={item.hasImages ? "#2563eb" : "#94a3b8"} />
+            <FontAwesome5 name="share-alt" size={16} color={item.hasImages ? "#0047BB" : "#94a3b8"} />
           </TouchableOpacity>
         </View>
       </View>
     </View>
   );
 
-  if (loading) return <ActivityIndicator size="large" color="#2563eb" style={{ flex: 1 }} />;
+  if (loading) return <ActivityIndicator size="large" color="#0047BB" style={{ flex: 1 }} />;
 
   return (
     <View style={styles.container}>
@@ -164,16 +164,16 @@ export default function MisEstudios() {
 const styles = StyleSheet.create({
   container: { flex: 1, backgroundColor: '#f8fafc' },
   card: { backgroundColor: '#fff', borderRadius: 10, flexDirection: 'row', marginBottom: 12, elevation: 2 },
-  cardAccent: { width: 5, backgroundColor: '#2563eb', borderTopLeftRadius: 10, borderBottomLeftRadius: 10 },
+  cardAccent: { width: 5, backgroundColor: '#0047BB', borderTopLeftRadius: 10, borderBottomLeftRadius: 10 },
   cardContent: { flex: 1, padding: 12 },
   headerRow: { flexDirection: 'row', justifyContent: 'space-between' },
-  title: { fontSize: 13, fontWeight: 'bold', color: '#1e293b', flex: 1, marginRight: 5 },
-  date: { fontSize: 12, color: '#2563eb', fontWeight: 'bold' },
-  subtitle: { fontSize: 12, color: '#64748b', marginTop: 2 },
-  doctor: { fontSize: 11, color: '#64748b', marginTop: 4, fontStyle: 'italic' },
-  empty: { textAlign: 'center', marginTop: 50, color: '#94a3b8', fontSize: 14 },
+  title: { fontSize: 13, fontWeight: 'bold', color: '#1e293b', flex: 1, marginRight: 5, fontFamily: 'Neometric-Bold' },
+  date: { fontSize: 12, color: '#0047BB', fontWeight: 'bold', fontFamily: 'Neometric-Bold' },
+  subtitle: { fontSize: 12, color: '#64748b', marginTop: 2, fontFamily: 'Neometric-Regular' },
+  doctor: { fontSize: 11, color: '#64748b', marginTop: 4, fontStyle: 'italic', fontFamily: 'Neometric-Regular' },
+  empty: { textAlign: 'center', marginTop: 50, color: '#94a3b8', fontSize: 14, fontFamily: 'Neometric-Regular' },
   actions: { flexDirection: 'row', justifyContent: 'flex-end', marginTop: 10, gap: 10 },
   btn: { width: 45, height: 38, borderRadius: 8, justifyContent: 'center', alignItems: 'center' },
-  btnActive: { backgroundColor: '#eff6ff' },
+  btnActive: { backgroundColor: '#E6EFFD' },
   btnInactive: { backgroundColor: '#f1f5f9' }
 });

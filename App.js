@@ -1,7 +1,8 @@
 import { StatusBar } from 'expo-status-bar';
 import { AuthProvider } from './src/context/AuthContext';
 import AppNavigator from './src/navigation/AppNavigator';
-import { LogBox } from 'react-native';
+import { LogBox, ActivityIndicator, View } from 'react-native';
+import { useFonts } from 'expo-font';
 
 // Ignorar advertencias específicas de WebView en desarrollo
 // Si no se ignoran, pueden generar errores en la compilación web
@@ -19,6 +20,19 @@ if (__DEV__) {
  * Uses AppNavigator for screen navigation
  */
 export default function App() {
+  const [fontsLoaded] = useFonts({
+    'Neometric-Regular': require('./assets/fonts/Neometric-Regular.otf'),
+    'Neometric-Bold': require('./assets/fonts/Neometric-Bold.otf'),
+  });
+
+  if (!fontsLoaded) {
+    return (
+      <View style={{ flex: 1, justifyContent: 'center', alignItems: 'center' }}>
+        <ActivityIndicator size="large" color="#0047BB" />
+      </View>
+    );
+  }
+
   return (
     <AuthProvider>
       <AppNavigator />

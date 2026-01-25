@@ -23,7 +23,7 @@ export default function ProfileScreen() {
 
         <View style={styles.section}>
           <Text style={styles.sectionTitle}>Información de la Cuenta</Text>
-          
+
           <View style={styles.infoRow}>
             <Text style={styles.infoLabel}>Usuario:</Text>
             <Text style={styles.infoValue}>{user?.username || 'N/A'}</Text>
@@ -68,10 +68,12 @@ const styles = StyleSheet.create({
     fontWeight: 'bold',
     color: '#333',
     marginBottom: 5,
+    fontFamily: 'Neometric-Bold'
   },
   profileEmail: {
     fontSize: 16,
     color: '#666',
+    fontFamily: 'Neometric-Regular'
   },
   section: {
     backgroundColor: '#fff',
@@ -89,6 +91,7 @@ const styles = StyleSheet.create({
     fontWeight: 'bold',
     color: '#333',
     marginBottom: 15,
+    fontFamily: 'Neometric-Bold'
   },
   infoRow: {
     flexDirection: 'row',
@@ -100,11 +103,13 @@ const styles = StyleSheet.create({
   infoLabel: {
     fontSize: 16,
     color: '#666',
+    fontFamily: 'Neometric-Regular'
   },
   infoValue: {
     fontSize: 16,
     color: '#333',
     fontWeight: '500',
+    fontFamily: 'Neometric-Regular'
   },
   logoutButton: {
     backgroundColor: '#e74c3c',
@@ -117,5 +122,6 @@ const styles = StyleSheet.create({
     color: '#fff',
     fontSize: 16,
     fontWeight: 'bold',
+    fontFamily: 'Neometric-Bold'
   },
 });

@@ -37,7 +37,7 @@ export const styles = StyleSheet.create({
     elevation: 10, // Para Android
   },
   tituloAccion: {
-    color: '#1b52b1',
+    color: '#0047BB',
     // fontFamily: 'Exo', // Necesitará carga de fuente
     fontSize: 36,
     fontWeight: '600',
@@ -46,7 +46,7 @@ export const styles = StyleSheet.create({
     margin: 0,
   },
   textoAccion: {
-    color: '#1b52b1',
+    color: '#0047BB',
     // fontFamily: 'Exo', // Necesitará carga de fuente
     fontSize: 16,
     fontWeight: '400',
@@ -190,7 +190,7 @@ export const styles = StyleSheet.create({
     left: 0,
     right: 0,
     height: 60, // Ajuste de altura según necesites
-    backgroundColor: '#1b52b1', // Color de fondo del header
+    backgroundColor: '#0047BB', // Color de fondo del header
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'space-between',

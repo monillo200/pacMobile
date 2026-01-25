@@ -1,14 +1,14 @@
 import React, { useState, useEffect } from 'react';
-import { 
-  View, 
-  Text, 
-  FlatList, 
-  TouchableOpacity, 
-  ActivityIndicator, 
-  StyleSheet, 
-  Alert, 
-  Modal, 
-  ScrollView 
+import {
+  View,
+  Text,
+  FlatList,
+  TouchableOpacity,
+  ActivityIndicator,
+  StyleSheet,
+  Alert,
+  Modal,
+  ScrollView
 } from 'react-native';
 import { FontAwesome5 } from '@expo/vector-icons';
 import { useAuth } from '../context/AuthContext';
@@ -18,7 +18,7 @@ export default function MisTurnos() {
   const { user, token } = useAuth();
   const [loading, setLoading] = useState(true);
   const [turnos, setTurnos] = useState([]);
-  
+
   // Estados para el Modal de Preparación
   const [modalVisible, setModalVisible] = useState(false);
   const [preparationContent, setPreparationContent] = useState({ titulo: '', instrucciones: '' });
@@ -43,14 +43,14 @@ export default function MisTurnos() {
     try {
       const response = await fetch(API_URL, {
         method: 'POST',
-        headers: { 
+        headers: {
           'Authorization': `Bearer ${token}`,
           'Content-Type': 'application/json',
           'Accept': 'application/json'
         },
-        body: JSON.stringify({ 
-          bandera: 'BUSCAR', 
-          id_paciente: user.idemp 
+        body: JSON.stringify({
+          bandera: 'BUSCAR',
+          id_paciente: user.idemp
         })
       });
 
@@ -103,7 +103,7 @@ export default function MisTurnos() {
     const htmlContent = `
       <html>
         <body style="font-family: sans-serif; padding: 20px;">
-          <h1 style="color: #2563eb;">${preparationContent.titulo}</h1>
+          <h1 style="color: #0047BB;">${preparationContent.titulo}</h1>
           <p style="white-space: pre-wrap;">${preparationContent.instrucciones}</p>
         </body>
       </html>
@@ -118,8 +118,8 @@ export default function MisTurnos() {
       `¿Deseas cancelar el turno del ${item.fecha}?`,
       [
         { text: "No", style: "cancel" },
-        { 
-          text: "Sí, cancelar", 
+        {
+          text: "Sí, cancelar",
           style: "destructive",
           onPress: async () => {
             try {
@@ -129,7 +129,7 @@ export default function MisTurnos() {
                   'Authorization': `Bearer ${token}`,
                   'Content-Type': 'application/json'
                 },
-                body: JSON.stringify({ 
+                body: JSON.stringify({
                   bandera: 'CANCELAR',
                   trjId: item.id,
                   trjNombre: `${user.nombre} ${user.apellido}`,
@@ -147,7 +147,7 @@ export default function MisTurnos() {
               if (res.status === 'success') {
                 Alert.alert("Turno Cancelado", "El turno ha sido dado de baja correctamente.");
                 setLoading(true);
-                fetchTurnos(); 
+                fetchTurnos();
               }
             } catch (error) {
               Alert.alert("Error", "No se pudo procesar la cancelación.");
@@ -168,19 +168,19 @@ export default function MisTurnos() {
         </View>
         <Text style={styles.subtitle}>{item.hora} | {item.entidad}</Text>
         <Text style={styles.service}>{item.servicio}</Text>
-        
+
         <View style={styles.actions}>
-          <TouchableOpacity 
-            style={[styles.btn, (item.preparacion_id && item.preparacion_id !== '0') ? styles.btnActive : styles.btnInactive]} 
+          <TouchableOpacity
+            style={[styles.btn, (item.preparacion_id && item.preparacion_id !== '0') ? styles.btnActive : styles.btnInactive]}
             onPress={() => handlePrintPreparation(item.preparacion_id)}
             disabled={!item.preparacion_id || item.preparacion_id === '0'}
           >
-            <FontAwesome5 name="print" size={16} color={(item.preparacion_id && item.preparacion_id !== '0') ? "#2563eb" : "#94a3b8"} />
+            <FontAwesome5 name="print" size={16} color={(item.preparacion_id && item.preparacion_id !== '0') ? "#0047BB" : "#94a3b8"} />
           </TouchableOpacity>
 
-          <TouchableOpacity 
-            style={[styles.btn, styles.btnRed]} 
-            onPress={() => handleCancelTurno(item)} 
+          <TouchableOpacity
+            style={[styles.btn, styles.btnRed]}
+            onPress={() => handleCancelTurno(item)}
             disabled={item.cancelado}
           >
             <FontAwesome5 name="times-circle" size={16} color={item.cancelado ? "#fca5a5" : "#ef4444"} />
@@ -190,7 +190,7 @@ export default function MisTurnos() {
     </View>
   );
 
-  if (loading) return <ActivityIndicator size="large" color="#2563eb" style={{ flex: 1 }} />;
+  if (loading) return <ActivityIndicator size="large" color="#0047BB" style={{ flex: 1 }} />;
 
   return (
     <View style={styles.container}>
@@ -213,10 +213,10 @@ export default function MisTurnos() {
             </ScrollView>
             <View style={styles.modalButtons}>
               <TouchableOpacity style={styles.btnCerrar} onPress={() => setModalVisible(false)}>
-                <Text style={{color: '#fff', fontWeight: 'bold'}}>Cerrar</Text>
+                <Text style={{ color: '#fff', fontWeight: 'bold', fontFamily: 'Neometric-Bold' }}>Cerrar</Text>
               </TouchableOpacity>
               <TouchableOpacity style={styles.btnImprimir} onPress={printHtml}>
-                <Text style={{color: '#fff', fontWeight: 'bold'}}>Imprimir</Text>
+                <Text style={{ color: '#fff', fontWeight: 'bold', fontFamily: 'Neometric-Bold' }}>Imprimir</Text>
               </TouchableOpacity>
             </View>
           </View>
@@ -229,24 +229,24 @@ export default function MisTurnos() {
 const styles = StyleSheet.create({
   container: { flex: 1, backgroundColor: '#f8fafc' },
   card: { backgroundColor: '#fff', borderRadius: 10, flexDirection: 'row', marginBottom: 12, elevation: 2 },
-  cardAccent: { width: 5, backgroundColor: '#2563eb', borderTopLeftRadius: 10, borderBottomLeftRadius: 10 },
+  cardAccent: { width: 5, backgroundColor: '#0047BB', borderTopLeftRadius: 10, borderBottomLeftRadius: 10 },
   cardContent: { flex: 1, padding: 12 },
   headerRow: { flexDirection: 'row', justifyContent: 'space-between' },
-  title: { fontSize: 13, fontWeight: 'bold', color: '#1e293b', flex: 1 },
-  date: { fontSize: 12, color: '#2563eb', fontWeight: 'bold' },
-  subtitle: { fontSize: 12, color: '#64748b' },
-  service: { fontSize: 11, color: '#94a3b8', marginTop: 4 },
+  title: { fontSize: 13, fontWeight: 'bold', color: '#1e293b', flex: 1, fontFamily: 'Neometric-Bold' },
+  date: { fontSize: 12, color: '#0047BB', fontWeight: 'bold', fontFamily: 'Neometric-Bold' },
+  subtitle: { fontSize: 12, color: '#64748b', fontFamily: 'Neometric-Regular' },
+  service: { fontSize: 11, color: '#94a3b8', marginTop: 4, fontFamily: 'Neometric-Regular' },
   actions: { flexDirection: 'row', justifyContent: 'flex-end', marginTop: 10, gap: 10 },
   btn: { width: 45, height: 38, borderRadius: 8, justifyContent: 'center', alignItems: 'center' },
-  btnActive: { backgroundColor: '#eff6ff' },
+  btnActive: { backgroundColor: '#E6EFFD' },
   btnInactive: { backgroundColor: '#f1f5f9' },
   btnRed: { backgroundColor: '#fee2e2' },
-  emptyText: { textAlign: 'center', marginTop: 50, color: '#94a3b8', fontSize: 14 },
+  emptyText: { textAlign: 'center', marginTop: 50, color: '#94a3b8', fontSize: 14, fontFamily: 'Neometric-Regular' },
   modalCentered: { flex: 1, justifyContent: 'center', alignItems: 'center', backgroundColor: 'rgba(0,0,0,0.5)' },
   modalView: { width: '90%', backgroundColor: '#fff', borderRadius: 20, padding: 20 },
-  modalTitle: { fontSize: 17, fontWeight: 'bold', marginBottom: 15, color: '#1e40af', textAlign: 'center' },
-  instructionText: { fontSize: 14, color: '#334155', lineHeight: 20 },
+  modalTitle: { fontSize: 17, fontWeight: 'bold', marginBottom: 15, color: '#0047BB', textAlign: 'center', fontFamily: 'Neometric-Bold' },
+  instructionText: { fontSize: 14, color: '#334155', lineHeight: 20, fontFamily: 'Neometric-Regular' },
   modalButtons: { flexDirection: 'row', justifyContent: 'space-between', marginTop: 25 },
   btnCerrar: { backgroundColor: '#64748b', padding: 12, borderRadius: 10, flex: 1, marginRight: 8, alignItems: 'center' },
-  btnImprimir: { backgroundColor: '#2563eb', padding: 12, borderRadius: 10, flex: 1, marginLeft: 8, alignItems: 'center' }
+  btnImprimir: { backgroundColor: '#0047BB', padding: 12, borderRadius: 10, flex: 1, marginLeft: 8, alignItems: 'center' }
 });

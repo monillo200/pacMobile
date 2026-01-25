@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { View, Text, TextInput, TouchableOpacity, Alert, KeyboardAvoidingView, Platform, Linking, ActivityIndicator, SafeAreaView, Dimensions, StyleSheet } from 'react-native';
+import { View, Text, TextInput, TouchableOpacity, Alert, KeyboardAvoidingView, Platform, Linking, ActivityIndicator, SafeAreaView, Dimensions, StyleSheet, Image } from 'react-native';
 import { LinearGradient } from 'expo-linear-gradient';
 import { FontAwesome } from '@expo/vector-icons';
 import { useAuth } from '../context/AuthContext';
@@ -38,7 +38,7 @@ export default function LoginScreen({ navigation }) {
           idemp: json.user.idemp // Viene del PHP corregido
         };
 
-        authLogin(usuarioParaGuardar, json.token); 
+        authLogin(usuarioParaGuardar, json.token);
         //navigation.replace('Home');
       } else {
         Alert.alert('Error', json.message || 'Error de acceso.');
@@ -52,12 +52,16 @@ export default function LoginScreen({ navigation }) {
 
   return (
     <SafeAreaView style={styles.fullScreen}>
-      <LinearGradient colors={['#0a28fa', '#030e59']} style={StyleSheet.absoluteFill} />
-      
+      <LinearGradient colors={['#0047BB', '#001F52']} style={StyleSheet.absoluteFill} />
+
       <KeyboardAvoidingView behavior="padding" style={styles.container}>
         <View style={styles.loginCard}>
           <View style={styles.logoContainer}>
-            <Text style={styles.logoText}>PAC</Text>
+            <Image
+              source={require('../../assets/images/logoBlanco.png')}
+              style={styles.logoImage}
+              resizeMode="contain"
+            />
             <Text style={styles.subTitle}>Portal de Pacientes</Text>
           </View>
 
@@ -79,13 +83,13 @@ export default function LoginScreen({ navigation }) {
               onChangeText={setPassword}
               secureTextEntry={!showPassword}
             />
-            <TouchableOpacity onPress={() => setShowPassword(!showPassword)} style={{paddingRight: 10}}>
+            <TouchableOpacity onPress={() => setShowPassword(!showPassword)} style={{ paddingRight: 10 }}>
               <FontAwesome name={showPassword ? "eye" : "eye-slash"} size={20} color="#fff" />
             </TouchableOpacity>
           </View>
 
           <TouchableOpacity style={styles.btnIngresar} onPress={handleLogin} disabled={loading}>
-            {loading ? <ActivityIndicator color="#fff" /> : <Text style={styles.btnText}>INGRESAR</Text>}
+            {loading ? <ActivityIndicator color="#0047BB" /> : <Text style={styles.btnText}>INGRESAR</Text>}
           </TouchableOpacity>
 
           <View style={styles.footerLinks}>
@@ -94,7 +98,7 @@ export default function LoginScreen({ navigation }) {
           </View>
         </View>
 
-        <TouchableOpacity 
+        <TouchableOpacity
           style={styles.whatsapp}
           onPress={() => Linking.openURL('https://api.whatsapp.com/send?phone=5493624880444')}
         >
@@ -117,15 +121,32 @@ const styles = StyleSheet.create({
     borderColor: 'rgba(255, 255, 255, 0.2)',
   },
   logoContainer: { alignItems: 'center', marginBottom: 40 },
-  logoText: { fontSize: 80, fontWeight: 'bold', color: '#fff', letterSpacing: 8 },
-  subTitle: { fontSize: 18, color: '#fff', opacity: 0.8, marginTop: -10 },
+  logoImage: {
+    width: 180,
+    height: 100,
+    marginBottom: 10,
+    shadowColor: '#000',
+    shadowOffset: { width: 0, height: 4 },
+    shadowOpacity: 0.3,
+    shadowRadius: 5,
+    elevation: 8
+  },
+  subTitle: {
+    fontSize: 18,
+    color: '#fff',
+    opacity: 0.9,
+    marginTop: 0,
+    fontWeight: '500',
+    fontFamily: 'Neometric-Regular'
+  },
   input: {
     backgroundColor: 'rgba(255, 255, 255, 0.2)',
     borderRadius: 15,
     padding: 18,
     color: '#fff',
     fontSize: 16,
-    marginBottom: 15
+    marginBottom: 15,
+    fontFamily: 'Neometric-Regular'
   },
   passWrapper: {
     flexDirection: 'row',
@@ -134,17 +155,38 @@ const styles = StyleSheet.create({
     borderRadius: 15,
     marginBottom: 30
   },
-  passInput: { flex: 1, padding: 18, color: '#fff', fontSize: 16 },
+  passInput: {
+    flex: 1,
+    padding: 18,
+    color: '#fff',
+    fontSize: 16,
+    fontFamily: 'Neometric-Regular'
+  },
   btnIngresar: {
-    backgroundColor: '#00ced1',
+    backgroundColor: '#fff',
     padding: 20,
     borderRadius: 35,
     alignItems: 'center',
-    marginBottom: 20
+    marginBottom: 20,
+    elevation: 3,
+    shadowColor: '#000',
+    shadowOffset: { width: 0, height: 2 },
+    shadowOpacity: 0.2,
+    shadowRadius: 3.84,
   },
-  btnText: { color: '#fff', fontWeight: 'bold', fontSize: 18 },
+  btnText: {
+    color: '#0047BB',
+    fontWeight: 'bold',
+    fontSize: 18,
+    fontFamily: 'Neometric-Bold'
+  },
   footerLinks: { flexDirection: 'row', justifyContent: 'space-between' },
-  linkText: { color: '#fff', fontSize: 12, opacity: 0.7 },
+  linkText: {
+    color: '#fff',
+    fontSize: 12,
+    opacity: 0.8,
+    fontFamily: 'Neometric-Regular'
+  },
   whatsapp: {
     position: 'absolute', bottom: 30, right: 30,
     backgroundColor: '#25D366', width: 65, height: 65,

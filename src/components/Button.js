@@ -48,7 +48,7 @@ const styles = StyleSheet.create({
     minHeight: 50,
   },
   primary: {
-    backgroundColor: '#3498db',
+    backgroundColor: '#0047BB',
   },
   secondary: {
     backgroundColor: '#95a5a6',

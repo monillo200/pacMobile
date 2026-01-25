@@ -18,7 +18,7 @@ import { useAuth } from '../context/AuthContext';
 export default function PatientScreen({ route }) {
   const { user } = useAuth();
   // const patientId = route?.params?.patientId || user?.id;
-  
+
   // TODO: Descomentar cuando tengas el endpoint PHP
   // const { data: patientData, loading, error, refetch } = useApi(
   //   () => getPatientData(patientId),
@@ -38,7 +38,7 @@ export default function PatientScreen({ route }) {
   if (loading) {
     return (
       <View style={styles.centerContainer}>
-        <ActivityIndicator size="large" color="#3498db" />
+        <ActivityIndicator size="large" color="#0047BB" />
         <Text style={styles.loadingText}>Cargando datos...</Text>
       </View>
     );
