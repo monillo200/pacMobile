@@ -14,6 +14,8 @@ import { FontAwesome5 } from '@expo/vector-icons';
 import { useAuth } from '../context/AuthContext';
 import { StatusBar } from 'expo-status-bar';
 
+import { SafeAreaView } from 'react-native-safe-area-context';
+
 export default function MisEstudios({ navigation }) { // Agregamos navigation prop
   const { user, token } = useAuth();
   const [loading, setLoading] = useState(true);
@@ -181,18 +183,18 @@ export default function MisEstudios({ navigation }) { // Agregamos navigation pr
   if (loading) return <ActivityIndicator size="large" color="#0047BB" style={{ flex: 1 }} />;
 
   return (
-    <View style={styles.container}>
+    <SafeAreaView style={styles.container} edges={['bottom', 'left', 'right']}>
       <StatusBar style="light" />
       <FlatList
         data={estudios}
         keyExtractor={(item) => item.id.toString()}
         renderItem={renderItem}
-        contentContainerStyle={{ padding: 15 }}
+        contentContainerStyle={{ padding: 15, paddingBottom: 20 }}
         ListEmptyComponent={
           !loading && <Text style={styles.empty}>No se encontraron estudios registrados.</Text>
         }
       />
-    </View>
+    </SafeAreaView>
   );
 }
 

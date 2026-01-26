@@ -10,7 +10,8 @@ import HomeScreen from '../screens/HomeScreen';
 import PatientScreen from '../screens/PatientScreen';
 import ProfileScreen from '../screens/ProfileScreen';
 import MisTurnos from '../screens/MisTurnos';
-import MisEstudios from '../screens/MisEstudios'; // <--- AGREGADO
+import MisEstudios from '../screens/MisEstudios';
+import ChatScreen from '../screens/ChatScreen'; // <--- NUEVO CHAT
 
 const Stack = createNativeStackNavigator();
 
@@ -53,6 +54,13 @@ export default function AppNavigator() {
                 headerRight: () => (
                   <View style={{ flexDirection: 'row', alignItems: 'center' }}>
                     <TouchableOpacity
+                      onPress={() => navigation.navigate('Chat')} // ACCESO RÁPIDO PARA PROBAR
+                      style={{ marginRight: 15, backgroundColor: '#10b981', padding: 5, borderRadius: 5 }}
+                    >
+                      <Text style={{ color: '#fff', fontSize: 12, fontWeight: 'bold' }}>Chat</Text>
+                    </TouchableOpacity>
+
+                    <TouchableOpacity
                       onPress={() => navigation.navigate('Profile')}
                       style={{ marginRight: 15 }}
                     >
@@ -87,6 +95,11 @@ export default function AppNavigator() {
               name="MisEstudios"
               component={MisEstudios}
               options={{ title: 'Mis Estudios' }}
+            />
+            <Stack.Screen
+              name="Chat"
+              component={ChatScreen}
+              options={{ title: 'Soporte en Línea' }}
             />
           </>
         )}

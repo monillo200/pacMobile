@@ -58,6 +58,12 @@ export default function HomeScreen({ navigation }) {
       desc: 'Acceder a mis imágenes médicas.',
       screen: 'MisEstudios'
     },
+    {
+      title: 'Soporte Chat',
+      image: require('../../assets/images/MisTurnos1.png'), // Reusamos imagen por ahora
+      desc: 'Chatea con nuestro equipo.',
+      screen: 'Chat'
+    },
   ];
 
   return (

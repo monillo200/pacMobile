@@ -8,13 +8,16 @@ import {
   StyleSheet,
   Alert,
   Modal,
-  ScrollView
+  ScrollView,
+  Linking
 } from 'react-native';
 import { FontAwesome5 } from '@expo/vector-icons';
 import { useAuth } from '../context/AuthContext';
 import * as Print from 'expo-print';
+import { StatusBar } from 'expo-status-bar';
+import { SafeAreaView } from 'react-native-safe-area-context';
 
-export default function MisTurnos() {
+export default function MisTurnos({ navigation }) {
   const { user, token } = useAuth();
   const [loading, setLoading] = useState(true);
   const [turnos, setTurnos] = useState([]);
@@ -31,7 +34,6 @@ export default function MisTurnos() {
       fetchTurnos();
     } else {
       setLoading(false);
-      // Solo alertar si el componente está montado y no hay datos
       if (!user?.idemp) {
         Alert.alert("Sesión Incompleta", "No se pudo recuperar el ID del paciente. Por favor, reinicie la aplicación.");
       }
@@ -59,7 +61,6 @@ export default function MisTurnos() {
       }
 
       const data = await response.json();
-      // Validamos que el servidor devuelva un array para evitar errores en FlatList
       setTurnos(Array.isArray(data) ? data : []);
     } catch (error) {
       console.error("Error en fetchTurnos:", error);
@@ -158,24 +159,52 @@ export default function MisTurnos() {
     );
   };
 
+  // --- HELPERS ---
+  const formatDate = (dateStr) => {
+    if (!dateStr || !dateStr.includes('/')) return dateStr;
+    try {
+      const [day, month, year] = dateStr.split('/');
+      const date = new Date(year, month - 1, day);
+      const days = ['Domingo', 'Lunes', 'Martes', 'Miércoles', 'Jueves', 'Viernes', 'Sábado'];
+      const months = ['Enero', 'Febrero', 'Marzo', 'Abril', 'Mayo', 'Junio', 'Julio', 'Agosto', 'Septiembre', 'Octubre', 'Noviembre', 'Diciembre'];
+      return `${days[date.getDay()]} ${day} de ${months[date.getMonth()]} de ${year}`;
+    } catch (e) {
+      return dateStr;
+    }
+  };
+
   const renderItem = ({ item }) => (
     <View style={styles.card}>
-      <View style={[styles.cardAccent, item.cancelado && { backgroundColor: '#ef4444' }]} />
-      <View style={styles.cardContent}>
-        <View style={styles.headerRow}>
-          <Text style={styles.title}>{item.denominacion}</Text>
-          <Text style={styles.date}>{item.fecha}</Text>
-        </View>
-        <Text style={styles.subtitle}>{item.hora} | {item.entidad}</Text>
-        <Text style={styles.service}>{item.servicio}</Text>
+      {/* HEADER con fondo sutil */}
+      <View style={styles.cardHeader}>
+        <Text style={styles.serviceTitle}>{item.servicio || "Turno Médico"}</Text>
+      </View>
 
+      <View style={styles.cardContent}>
+        {/* 2. ESTUDIO/DENOMINACION */}
+        <Text style={styles.studyName}>{item.denominacion}</Text>
+
+        {/* 3. FECHA Y HORA */}
+        <Text style={styles.dateText}>
+          <FontAwesome5 name="calendar-alt" size={14} /> {formatDate(item.fecha)}
+        </Text>
+        <Text style={styles.dateText}>
+          <FontAwesome5 name="clock" size={14} /> {item.hora} hs
+        </Text>
+
+        {/* 4. ENTIDAD */}
+        <Text style={styles.doctor}>
+          <FontAwesome5 name="hospital" size={14} /> {item.entidad}
+        </Text>
+
+        {/* BOTONERA */}
         <View style={styles.actions}>
           <TouchableOpacity
             style={[styles.btn, (item.preparacion_id && item.preparacion_id !== '0') ? styles.btnActive : styles.btnInactive]}
             onPress={() => handlePrintPreparation(item.preparacion_id)}
             disabled={!item.preparacion_id || item.preparacion_id === '0'}
           >
-            <FontAwesome5 name="print" size={16} color={(item.preparacion_id && item.preparacion_id !== '0') ? "#0047BB" : "#94a3b8"} />
+            <FontAwesome5 name="file-medical-alt" size={28} color={(item.preparacion_id && item.preparacion_id !== '0') ? "#0047BB" : "#94a3b8"} />
           </TouchableOpacity>
 
           <TouchableOpacity
@@ -183,7 +212,7 @@ export default function MisTurnos() {
             onPress={() => handleCancelTurno(item)}
             disabled={item.cancelado}
           >
-            <FontAwesome5 name="times-circle" size={16} color={item.cancelado ? "#fca5a5" : "#ef4444"} />
+            <FontAwesome5 name="times" size={28} color={item.cancelado ? "#fca5a5" : "#ef4444"} />
           </TouchableOpacity>
         </View>
       </View>
@@ -193,18 +222,19 @@ export default function MisTurnos() {
   if (loading) return <ActivityIndicator size="large" color="#0047BB" style={{ flex: 1 }} />;
 
   return (
-    <View style={styles.container}>
+    <SafeAreaView style={styles.container} edges={['bottom', 'left', 'right']}>
+      <StatusBar style="light" />
       <FlatList
         data={turnos}
         keyExtractor={(item) => item.id.toString()}
         renderItem={renderItem}
-        contentContainerStyle={{ padding: 15 }}
+        contentContainerStyle={{ padding: 15, paddingBottom: 20 }}
         ListEmptyComponent={
-          !loading && <Text style={styles.emptyText}>No tienes turnos pendientes.</Text>
+          !loading && <Text style={styles.empty}>No tienes turnos pendientes.</Text>
         }
       />
 
-      <Modal visible={modalVisible} transparent={true} animationType="slide">
+      <Modal visible={modalVisible} transparent={true} animationType="fade">
         <View style={styles.modalCentered}>
           <View style={styles.modalView}>
             <Text style={styles.modalTitle}>{preparationContent.titulo}</Text>
@@ -213,40 +243,88 @@ export default function MisTurnos() {
             </ScrollView>
             <View style={styles.modalButtons}>
               <TouchableOpacity style={styles.btnCerrar} onPress={() => setModalVisible(false)}>
-                <Text style={{ color: '#fff', fontWeight: 'bold', fontFamily: 'Neometric-Bold' }}>Cerrar</Text>
+                <Text style={styles.btnText}>Cerrar</Text>
               </TouchableOpacity>
               <TouchableOpacity style={styles.btnImprimir} onPress={printHtml}>
-                <Text style={{ color: '#fff', fontWeight: 'bold', fontFamily: 'Neometric-Bold' }}>Imprimir</Text>
+                <Text style={styles.btnText}>Imprimir / PDF</Text>
               </TouchableOpacity>
             </View>
           </View>
         </View>
       </Modal>
-    </View>
+    </SafeAreaView>
   );
 }
 
 const styles = StyleSheet.create({
-  container: { flex: 1, backgroundColor: '#f8fafc' },
-  card: { backgroundColor: '#fff', borderRadius: 10, flexDirection: 'row', marginBottom: 12, elevation: 2 },
-  cardAccent: { width: 5, backgroundColor: '#0047BB', borderTopLeftRadius: 10, borderBottomLeftRadius: 10 },
-  cardContent: { flex: 1, padding: 12 },
-  headerRow: { flexDirection: 'row', justifyContent: 'space-between' },
-  title: { fontSize: 13, fontWeight: 'bold', color: '#1e293b', flex: 1, fontFamily: 'Neometric-Bold' },
-  date: { fontSize: 12, color: '#0047BB', fontWeight: 'bold', fontFamily: 'Neometric-Bold' },
-  subtitle: { fontSize: 12, color: '#64748b', fontFamily: 'Neometric-Regular' },
-  service: { fontSize: 11, color: '#94a3b8', marginTop: 4, fontFamily: 'Neometric-Regular' },
-  actions: { flexDirection: 'row', justifyContent: 'flex-end', marginTop: 10, gap: 10 },
-  btn: { width: 45, height: 38, borderRadius: 8, justifyContent: 'center', alignItems: 'center' },
+  container: { flex: 1, backgroundColor: '#f1f5f9' },
+  card: {
+    backgroundColor: '#fff',
+    borderTopLeftRadius: 0,
+    borderTopRightRadius: 0,
+    borderBottomLeftRadius: 16,
+    borderBottomRightRadius: 16,
+    marginBottom: 20,
+    elevation: 4,
+    borderWidth: 1.5,
+    borderColor: '#93C5FD',
+    overflow: 'hidden',
+    shadowColor: '#000',
+    shadowOffset: { width: 0, height: 2 },
+    shadowOpacity: 0.1,
+    shadowRadius: 4
+  },
+  cardHeader: {
+    backgroundColor: '#E6EFFD',
+    paddingVertical: 10,
+    paddingHorizontal: 15,
+    borderBottomWidth: 1,
+    borderBottomColor: '#f1f5f9'
+  },
+  cardContent: {
+    padding: 15
+  },
+  serviceTitle: {
+    fontSize: 16,
+    fontWeight: 'bold',
+    color: '#0047BB',
+    fontFamily: 'Neometric-Bold',
+    textTransform: 'uppercase'
+  },
+  studyName: {
+    fontSize: 15,
+    color: '#1e293b',
+    fontWeight: '600',
+    marginBottom: 8,
+    fontFamily: 'Neometric-Bold'
+  },
+  dateText: {
+    fontSize: 14,
+    color: '#475569',
+    marginBottom: 4,
+    fontFamily: 'Neometric-Regular'
+  },
+  doctor: {
+    fontSize: 14,
+    color: '#475569',
+    marginBottom: 10,
+    fontFamily: 'Neometric-Regular'
+  },
+  empty: { textAlign: 'center', marginTop: 50, color: '#94a3b8', fontSize: 14, fontFamily: 'Neometric-Regular' },
+  actions: { flexDirection: 'row', justifyContent: 'flex-end', marginTop: 5, gap: 15 },
+
+  btn: { width: 55, height: 48, borderRadius: 10, justifyContent: 'center', alignItems: 'center' },
   btnActive: { backgroundColor: '#E6EFFD' },
   btnInactive: { backgroundColor: '#f1f5f9' },
   btnRed: { backgroundColor: '#fee2e2' },
-  emptyText: { textAlign: 'center', marginTop: 50, color: '#94a3b8', fontSize: 14, fontFamily: 'Neometric-Regular' },
-  modalCentered: { flex: 1, justifyContent: 'center', alignItems: 'center', backgroundColor: 'rgba(0,0,0,0.5)' },
-  modalView: { width: '90%', backgroundColor: '#fff', borderRadius: 20, padding: 20 },
-  modalTitle: { fontSize: 17, fontWeight: 'bold', marginBottom: 15, color: '#0047BB', textAlign: 'center', fontFamily: 'Neometric-Bold' },
-  instructionText: { fontSize: 14, color: '#334155', lineHeight: 20, fontFamily: 'Neometric-Regular' },
-  modalButtons: { flexDirection: 'row', justifyContent: 'space-between', marginTop: 25 },
-  btnCerrar: { backgroundColor: '#64748b', padding: 12, borderRadius: 10, flex: 1, marginRight: 8, alignItems: 'center' },
-  btnImprimir: { backgroundColor: '#0047BB', padding: 12, borderRadius: 10, flex: 1, marginLeft: 8, alignItems: 'center' }
+
+  // Estilos del Modal
+  modalCentered: { flex: 1, justifyContent: 'center', alignItems: 'center', backgroundColor: 'rgba(0,0,0,0.6)' },
+  modalView: { width: '85%', backgroundColor: '#fff', borderRadius: 20, padding: 25, elevation: 10 },
+  modalTitle: { fontSize: 18, fontWeight: 'bold', marginBottom: 15, color: '#0047BB', textAlign: 'center', fontFamily: 'Neometric-Bold' },
+  instructionText: { fontSize: 15, color: '#334155', lineHeight: 22, fontFamily: 'Neometric-Regular' },
+  modalButtons: { flexDirection: 'row', justifyContent: 'space-between', marginTop: 25, gap: 10 },
+  btnCerrar: { backgroundColor: '#64748b', padding: 14, borderRadius: 12, flex: 1, alignItems: 'center' },
+  btnImprimir: { backgroundColor: '#0047BB', padding: 14, borderRadius: 12, flex: 1, alignItems: 'center' },
+  btnText: { color: '#fff', fontWeight: 'bold', fontFamily: 'Neometric-Bold', fontSize: 15 }
 });
