@@ -1,14 +1,19 @@
 import React from 'react';
-import { View, Text, TouchableOpacity, SafeAreaView, ScrollView, Dimensions, StyleSheet, Platform, Image } from 'react-native';
+import { View, Text, StyleSheet, Platform, Dimensions, TouchableOpacity, Linking, ScrollView } from 'react-native';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { LinearGradient } from 'expo-linear-gradient';
 import { FontAwesome5 } from '@expo/vector-icons';
 import { useAuth } from '../context/AuthContext';
+import { StatusBar } from 'expo-status-bar';
+import FooterInfo from '../components/FooterInfo';
+import MenuCard from '../components/MenuCard';
 
 const { width } = Dimensions.get('window');
 const isWeb = Platform.OS === 'web';
 
 export default function HomeScreen({ navigation }) {
   const { user, logout } = useAuth();
+  const insets = useSafeAreaInsets();
 
   // Configuramos la barra superior con iconos modernos y limpios
   React.useLayoutEffect(() => {
@@ -44,7 +49,7 @@ export default function HomeScreen({ navigation }) {
     {
       title: 'Turnos',
       image: require('../../assets/images/MisTurnos1.png'),
-      desc: 'Visualizar o Cancelar mis Turnos pendientes.',
+      desc: 'Ver o Cancelar mis Turnos.',
       screen: 'MisTurnos'
     },
     {
@@ -56,80 +61,72 @@ export default function HomeScreen({ navigation }) {
   ];
 
   return (
-    <SafeAreaView style={styles.mainContainer}>
+    <View style={styles.mainContainer}>
+      <StatusBar style="dark" />
       <LinearGradient colors={['#0047BB', '#001F52']} style={StyleSheet.absoluteFill} />
 
-      <ScrollView contentContainerStyle={styles.scrollContent}>
-        <View style={styles.centerWrapper}>
+      {/* ScrollView para asegurar que se vea en pantallas chicas */}
+      <ScrollView
+        contentContainerStyle={[styles.contentContainer, { paddingTop: insets.top + 20 }]}
+        showsVerticalScrollIndicator={false}
+      >
+        {menuItems.map((item, index) => (
+          <MenuCard
+            key={index}
+            title={item.title}
+            image={item.image}
+            desc={item.desc}
+            onPress={() => navigation.navigate(item.screen)}
+          />
+        ))}
 
-          <View style={styles.grid}>
-            {menuItems.map((item, index) => (
-              <TouchableOpacity
-                key={index}
-                style={styles.card}
-                onPress={() => navigation.navigate(item.screen)}
-              >
-                <Image source={item.image} style={styles.cardIcon} resizeMode="contain" />
-                <Text style={styles.cardTitle}>{item.title}</Text>
-                <Text style={styles.cardDesc}>{item.desc}</Text>
-              </TouchableOpacity>
-            ))}
-          </View>
-        </View>
+        {/* Botón de Ayuda WhatsApp - Debajo de las Cards */}
+        <TouchableOpacity
+          style={styles.whatsappButton}
+          onPress={() => Linking.openURL('https://api.whatsapp.com/send?phone=5493624880444')}
+          activeOpacity={0.8}
+        >
+          <FontAwesome5 name="whatsapp" size={24} color="#FFF" style={{ marginRight: 10 }} />
+          <Text style={styles.whatsappText}>¿Necesitas Ayuda?</Text>
+        </TouchableOpacity>
       </ScrollView>
 
-      <View style={styles.footer}>
-        <Text style={styles.footerText} numberOfLines={1}>
-          PACIENTE: {user?.nombre} {user?.apellido} | DNI: {user?.dni} | ID: {user?.idemp || '---'}
-        </Text>
-      </View>
-    </SafeAreaView>
+      <FooterInfo containerStyle={{ paddingBottom: insets.bottom + 10 }} />
+    </View>
   );
 }
 
 const styles = StyleSheet.create({
   mainContainer: { flex: 1, backgroundColor: '#0047BB' },
-  scrollContent: { flexGrow: 1, alignItems: 'center', paddingVertical: 20 },
-  centerWrapper: { width: isWeb ? 500 : '100%', paddingHorizontal: 20 },
-  grid: { gap: 20, marginTop: 10 },
-  card: {
-    backgroundColor: '#fff',
-    borderRadius: 20,
-    padding: 30,
+  contentContainer: {
+    flexGrow: 1, // Permite scroll si falta espacio, o ocupa todo si sobra
+    width: '100%',
+    justifyContent: 'flex-start',
+    gap: 30,
     alignItems: 'center',
-    elevation: 10,
-    shadowColor: '#000',
-    shadowOffset: { width: 0, height: 4 },
-    shadowOpacity: 0.1,
-    shadowRadius: 5,
+    paddingHorizontal: 20,
+    paddingTop: 50, // Separación superior fija y generosa
+    paddingBottom: 20
   },
-  cardIcon: { width: 80, height: 80, marginBottom: 10 },
-  cardTitle: {
-    fontSize: 32,
-    fontWeight: 'bold',
-    color: '#0047BB',
-    marginTop: 5,
-    fontFamily: 'Neometric-Bold'
-  },
-  cardDesc: {
-    fontSize: 16,
-    color: '#666',
-    textAlign: 'center',
-    marginTop: 10,
-    fontFamily: 'Neometric-Regular'
-  },
-  footer: {
-    backgroundColor: '#fff',
-    padding: 15,
-    paddingBottom: 30, // Increased padding for bottom overlap
+  whatsappButton: {
     flexDirection: 'row',
-    justifyContent: 'space-between',
-    borderTopLeftRadius: 20,
-    borderTopRightRadius: 20,
+    backgroundColor: '#25D366',
+    paddingVertical: 10,
+    paddingHorizontal: 20,
+    borderRadius: 50,
+    alignItems: 'center',
+    justifyContent: 'center',
+    marginTop: 'auto', // EMPUJA AL FONDO, antes del footer
+    marginBottom: 10,
+    elevation: 4,
+    shadowColor: '#000',
+    shadowOffset: { width: 0, height: 2 },
+    shadowOpacity: 0.2,
+    shadowRadius: 3
   },
-  footerText: {
-    color: '#0047BB',
-    fontSize: 12,
+  whatsappText: {
+    color: '#fff',
+    fontSize: 14, // Letra discreta
     fontWeight: 'bold',
     fontFamily: 'Neometric-Bold'
   }

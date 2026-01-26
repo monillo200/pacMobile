@@ -1,19 +1,19 @@
 import React from 'react';
-import { View, Text, StyleSheet } from 'react-native';
-import { useAuth } from '../context/AuthContext'; 
+import { View, Text, StyleSheet, Platform } from 'react-native';
+import { useAuth } from '../context/AuthContext';
 
-export default function FooterInfo() {
-  const { user } = useAuth(); 
-
-  // Esto imprimirá en tu consola qué datos están llegando realmente
-  console.log("DATOS EN FOOTER:", user);
+export default function FooterInfo({ containerStyle }) {
+  const { user } = useAuth();
 
   return (
-    <View style={styles.userDataBar}>
-      <Text style={styles.userText}>
-        PACIENTE: {user?.nombre || '---'} {user?.apellido || '---'} | 
-        DNI: {user?.dni || user?.doc || '---'} | 
-        ID: {user?.idemp || user?.id || user?.uid || '---'}
+    <View style={[styles.userDataBar, containerStyle]}>
+      <Text
+        style={styles.userText}
+        numberOfLines={1}
+        adjustsFontSizeToFit
+        minimumFontScale={0.7}
+      >
+        {user?.nombre} {user?.apellido} | {user?.dni} | {user?.idemp || '---'}
       </Text>
     </View>
   );
@@ -22,19 +22,25 @@ export default function FooterInfo() {
 const styles = StyleSheet.create({
   userDataBar: {
     backgroundColor: '#fff',
-    paddingVertical: 10,
+    paddingVertical: 15,
     paddingHorizontal: 15,
-    borderRadius: 15,
+    borderRadius: 20, // Match Home styling
     alignItems: 'center',
     justifyContent: 'center',
     width: '100%',
-    elevation: 3,
+    // Elevation removed here to be cleaner as a footer strip, or kept low
   },
   userText: {
-    color: '#0026e6', 
-    fontSize: 11,
-    fontWeight: '700',
+    color: '#0047BB', // Match Home Blue
+    fontSize: 14,
     textAlign: 'center',
-    textTransform: 'uppercase'
+    // Universal Light Font logic
+    ...Platform.select({
+      android: { fontFamily: 'sans-serif-light' },
+      ios: { fontWeight: '300' },
+      default: { fontWeight: '300' }
+    }),
+    letterSpacing: -0.8,
+    opacity: 0.7
   }
 });

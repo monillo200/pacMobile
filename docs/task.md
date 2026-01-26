@@ -1,0 +1,21 @@
+# Tareas: App Centro de Diagnóstico (Expo)
+
+- [x] Inicializar proyecto Expo en `imaging-center-app` <!-- id: 0 -->
+- [x] Crear Plan de Implementación (`implementation_plan.md`) <!-- id: 1 -->
+- [x] Instalar dependencias de navegación (`expo-router`) y animaciones (`react-native-reanimated`) <!-- id: 2 -->
+- [x] Configurar estructura de directorios (`/app`) y Layout principal <!-- id: 3 -->
+- [x] Implementar Pantalla de Inicio (`index.js`) con animaciones de bienvenida <!-- id: 4 -->
+- [x] Implementar Pantalla de Pacientes (`patients.js`) con lista mockeada <!-- id: 5 -->
+- [x] Implementar Pantalla de Detalles/Imágenes (`scans.js`) <!-- id: 6 -->
+- [x] Verificar funcionamiento en modo Web <!-- id: 7 -->
+- [x] Instruir al usuario sobre cómo correrlo en su celular <!-- id: 8 -->
+- [x] Configurar `baseUrl` en `app.json` para ruta `/appWeb` <!-- id: 9 -->
+- [x] Re-exportar proyecto para producción <!-- id: 10 -->
+- [x] Refinar estilos Login (Accesibilidad Abuelos: Inputs claros, Logo sutil, btn grande) <!-- id: 11 -->
+- [x] Refinar estilos Home (Flexbox, Tarjetas uniformes, Footer minimalista) <!-- id: 12 -->
+- [x] Refactorizar Componentes (FooterInfo, MenuCard) para eliminar código duplicado <!-- id: 13 -->
+- [x] Implementar Date Formatting local en MisEstudios <!-- id: 14 -->
+- [x] Actualizar Iconos de Botonera (FontAwesome 5 grandes) <!-- id: 15 -->
+- [x] Agregar botón WhatsApp (FAB) en HomeScreen <!-- id: 16 -->
+- [-] Crear Visor de PDF Interno (WebView) - Cancelado por problemas SSL en servidor <!-- id: 17 -->
+- [-] Optimizar Visor para Imágenes Médicas/DICOM (Smart Viewer) <!-- id: 18 -->
